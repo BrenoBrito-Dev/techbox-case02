@@ -1,0 +1,498 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-12-04T13:30:00.000Z",
+  "__export_source": "insomnia.desktop.app:v2023.5.8",
+  "resources": [
+    {
+      "_id": "wrk_techbox",
+      "_type": "workspace",
+      "name": "TechBox API",
+      "description": "Case 02 — Controle de Pedidos e Estoque",
+      "scope": "collection",
+      "parentId": null
+    },
+    {
+      "_id": "env_techbox",
+      "_type": "environment",
+      "parentId": "wrk_techbox",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:8000",
+        "cliente_id": 1,
+        "produto_id": 1,
+        "pedido_id": 4
+      }
+    },
+    {
+      "_id": "fld_cad",
+      "_type": "request_group",
+      "parentId": "wrk_techbox",
+      "name": "1. Cadastros",
+      "metaSortKey": 0
+    },
+    {
+      "_id": "fld_ped",
+      "_type": "request_group",
+      "parentId": "wrk_techbox",
+      "name": "2. Pedidos",
+      "metaSortKey": 1
+    },
+    {
+      "_id": "fld_rel",
+      "_type": "request_group",
+      "parentId": "wrk_techbox",
+      "name": "3. Consultas e relatórios",
+      "metaSortKey": 2
+    },
+    {
+      "_id": "fld_err",
+      "_type": "request_group",
+      "parentId": "wrk_techbox",
+      "name": "4. Regras de negócio (devem falhar)",
+      "metaSortKey": 3
+    },
+    {
+      "_id": "req_00",
+      "_type": "request",
+      "parentId": "fld_cad",
+      "name": "Saúde da API",
+      "method": "GET",
+      "url": "{{ _.base_url }}/saude",
+      "metaSortKey": 0,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_01",
+      "_type": "request",
+      "parentId": "fld_cad",
+      "name": "Cadastrar cliente",
+      "method": "POST",
+      "url": "{{ _.base_url }}/clientes",
+      "metaSortKey": 1,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Carla Souza\",\n  \"email\": \"carla@exemplo.com\"\n}"
+      }
+    },
+    {
+      "_id": "req_02",
+      "_type": "request",
+      "parentId": "fld_cad",
+      "name": "Listar clientes",
+      "method": "GET",
+      "url": "{{ _.base_url }}/clientes",
+      "metaSortKey": 2,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_03",
+      "_type": "request",
+      "parentId": "fld_cad",
+      "name": "Cadastrar produto",
+      "method": "POST",
+      "url": "{{ _.base_url }}/produtos",
+      "metaSortKey": 3,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"SSD 1TB\",\n  \"preco\": \"350.00\",\n  \"estoque\": 5,\n  \"situacao\": \"ATIVO\"\n}"
+      }
+    },
+    {
+      "_id": "req_04",
+      "_type": "request",
+      "parentId": "fld_cad",
+      "name": "Listar produtos",
+      "method": "GET",
+      "url": "{{ _.base_url }}/produtos",
+      "metaSortKey": 4,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_05",
+      "_type": "request",
+      "parentId": "fld_cad",
+      "name": "Consultar produto",
+      "method": "GET",
+      "url": "{{ _.base_url }}/produtos/{{ _.produto_id }}",
+      "metaSortKey": 5,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_06",
+      "_type": "request",
+      "parentId": "fld_cad",
+      "name": "Alterar produto (preço/nome/situação)",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/produtos/{{ _.produto_id }}",
+      "metaSortKey": 6,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"preco\": \"399.90\"\n}"
+      }
+    },
+    {
+      "_id": "req_07",
+      "_type": "request",
+      "parentId": "fld_cad",
+      "name": "Repor estoque (ajuste +10)",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/produtos/{{ _.produto_id }}",
+      "metaSortKey": 7,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"ajuste_estoque\": 10\n}"
+      }
+    },
+    {
+      "_id": "req_08",
+      "_type": "request",
+      "parentId": "fld_cad",
+      "name": "Inativar produto (Webcam)",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/produtos/4",
+      "metaSortKey": 8,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"situacao\": \"INATIVO\"\n}"
+      }
+    },
+    {
+      "_id": "req_09",
+      "_type": "request",
+      "parentId": "fld_ped",
+      "name": "Criar pedido",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pedidos",
+      "metaSortKey": 9,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"cliente_id\": 1\n}"
+      }
+    },
+    {
+      "_id": "req_10",
+      "_type": "request",
+      "parentId": "fld_ped",
+      "name": "Adicionar produto ao pedido",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pedidos/{{ _.pedido_id }}/itens",
+      "metaSortKey": 10,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"produto_id\": 1,\n  \"quantidade\": 2\n}"
+      }
+    },
+    {
+      "_id": "req_11",
+      "_type": "request",
+      "parentId": "fld_ped",
+      "name": "Adicionar outro produto ao pedido",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pedidos/{{ _.pedido_id }}/itens",
+      "metaSortKey": 11,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"produto_id\": 2,\n  \"quantidade\": 1\n}"
+      }
+    },
+    {
+      "_id": "req_12",
+      "_type": "request",
+      "parentId": "fld_ped",
+      "name": "Remover produto do pedido aberto",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/pedidos/{{ _.pedido_id }}/itens/2",
+      "metaSortKey": 12,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_13",
+      "_type": "request",
+      "parentId": "fld_ped",
+      "name": "Consultar pedido com itens",
+      "method": "GET",
+      "url": "{{ _.base_url }}/pedidos/{{ _.pedido_id }}",
+      "metaSortKey": 13,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_14",
+      "_type": "request",
+      "parentId": "fld_ped",
+      "name": "Confirmar pedido (baixa estoque)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pedidos/{{ _.pedido_id }}/confirmar",
+      "metaSortKey": 14,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_15",
+      "_type": "request",
+      "parentId": "fld_ped",
+      "name": "Cancelar pedido aberto (pedido 7)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pedidos/7/cancelar",
+      "metaSortKey": 15,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_16",
+      "_type": "request",
+      "parentId": "fld_ped",
+      "name": "Listar pedidos do cliente",
+      "method": "GET",
+      "url": "{{ _.base_url }}/clientes/{{ _.cliente_id }}/pedidos",
+      "metaSortKey": 16,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_17",
+      "_type": "request",
+      "parentId": "fld_rel",
+      "name": "Valor total do pedido",
+      "method": "GET",
+      "url": "{{ _.base_url }}/pedidos/{{ _.pedido_id }}/total",
+      "metaSortKey": 17,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_18",
+      "_type": "request",
+      "parentId": "fld_rel",
+      "name": "Quantidade vendida por produto",
+      "method": "GET",
+      "url": "{{ _.base_url }}/relatorios/quantidade-vendida",
+      "metaSortKey": 18,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_19",
+      "_type": "request",
+      "parentId": "fld_rel",
+      "name": "Total confirmado no período (nov/2026)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/relatorios/total-confirmado?inicio=2026-11-01&fim=2026-12-01",
+      "metaSortKey": 19,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_20",
+      "_type": "request",
+      "parentId": "fld_rel",
+      "name": "Produtos nunca vendidos",
+      "method": "GET",
+      "url": "{{ _.base_url }}/relatorios/nunca-vendidos",
+      "metaSortKey": 20,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_21",
+      "_type": "request",
+      "parentId": "fld_err",
+      "name": "Email duplicado (409)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/clientes",
+      "metaSortKey": 21,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Ana 2\",\n  \"email\": \"ANA@exemplo.com\"\n}"
+      }
+    },
+    {
+      "_id": "req_22",
+      "_type": "request",
+      "parentId": "fld_err",
+      "name": "Estoque negativo no cadastro (422)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/produtos",
+      "metaSortKey": 22,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"X\",\n  \"preco\": \"10\",\n  \"estoque\": -1\n}"
+      }
+    },
+    {
+      "_id": "req_23",
+      "_type": "request",
+      "parentId": "fld_err",
+      "name": "Ajuste que zeraria abaixo de 0 (409)",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/produtos/3",
+      "metaSortKey": 23,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"ajuste_estoque\": -1000\n}"
+      }
+    },
+    {
+      "_id": "req_24",
+      "_type": "request",
+      "parentId": "fld_err",
+      "name": "Pedido para cliente inexistente (404)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pedidos",
+      "metaSortKey": 24,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"cliente_id\": 9999\n}"
+      }
+    },
+    {
+      "_id": "req_25",
+      "_type": "request",
+      "parentId": "fld_err",
+      "name": "Mesmo produto 2x no pedido 8 (409)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pedidos/8/itens",
+      "metaSortKey": 25,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"produto_id\": 2,\n  \"quantidade\": 1\n}"
+      }
+    },
+    {
+      "_id": "req_26",
+      "_type": "request",
+      "parentId": "fld_err",
+      "name": "Produto inativo no pedido 8 (409)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pedidos/8/itens",
+      "metaSortKey": 26,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"produto_id\": 5,\n  \"quantidade\": 1\n}"
+      }
+    },
+    {
+      "_id": "req_27",
+      "_type": "request",
+      "parentId": "fld_err",
+      "name": "Confirmar pedido sem itens - pedido 9 (409)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pedidos/9/confirmar",
+      "metaSortKey": 27,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_28",
+      "_type": "request",
+      "parentId": "fld_err",
+      "name": "Alterar itens de pedido confirmado - pedido 1 (409)",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/pedidos/1/itens/1",
+      "metaSortKey": 28,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_29",
+      "_type": "request",
+      "parentId": "fld_err",
+      "name": "Cancelar pedido confirmado - pedido 1 (409)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pedidos/1/cancelar",
+      "metaSortKey": 29,
+      "headers": [],
+      "body": {}
+    }
+  ]
+}

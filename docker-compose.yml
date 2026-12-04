@@ -1,0 +1,41 @@
+name: techbox
+
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: techbox
+      MYSQL_USER: techbox
+      MYSQL_PASSWORD: techbox
+      MYSQL_ROOT_PASSWORD: root
+      TZ: America/Sao_Paulo
+    command: ["--default-time-zone=-03:00", "--character-set-server=utf8mb4",
+              "--collation-server=utf8mb4_0900_ai_ci"]
+    ports:
+      - "3306:3306"
+    volumes:
+      # Os scripts rodam em ordem alfabética na primeira subida do banco.
+      - ./db:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # Só fica saudável depois que os scripts de carga terminam (usuário techbox já existe).
+      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -utechbox -ptechbox -e 'SELECT 1 FROM techbox.itens_pedido LIMIT 1' techbox"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+      start_period: 10s
+
+  api:
+    build: ./api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: mysql://techbox:techbox@db:3306/techbox
+      TZ: America/Sao_Paulo
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/saude', timeout=8)"]
+      interval: 5s
+      timeout: 10s
+      retries: 10
